@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aplikasi Kasir</title>
+
+    <style>
+        body{
+            font-family:Arial, Helvetica, sans-serif;
+            background:#f2f2f2;
+        }
+
+        .container{
+            width:400px;
+            margin:30px auto;
+            background:#fff;
+            padding:20px;
+            border-radius:10px;
+            box-shadow:0 0 10px rgba(0,0,0,.2);
+        }
+
+        h1{
+            text-align:center;
+        }
+
+        label{
+            display:block;
+            margin-top:10px;
+        }
+
+        input{
+            width:100%;
+            padding:8px;
+            margin-top:5px;
+            box-sizing:border-box;
+        }
+
+        button{
+            margin-top:15px;
+            padding:10px;
+            width:48%;
+            border:none;
+            color:white;
+            cursor:pointer;
+            border-radius:5px;
+        }
+
+        .hitung{
+            background:green;
+        }
+
+        .reset{
+            background:red;
+            float:right;
+        }
+
+        #hasil{
+            margin-top:20px;
+            background:#eef;
+            padding:15px;
+            border-radius:5px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+<h1>Aplikasi Kasir</h1>
+
+<label>Nama Pembeli</label>
+<input type="text" id="namaPembeli">
+
+<label>Nama Barang</label>
+<input type="text" id="namaBarang">
+
+<label>Harga Barang</label>
+<input type="number" id="hargaBarang">
+
+<label>Jumlah Beli</label>
+<input type="number" id="jumlahBeli">
+
+<button class="hitung" onclick="hitung()">Hitung</button>
+<button class="reset" onclick="resetForm()">Reset</button>
+
+<div id="hasil"></div>
+
+</div>
+
+<script>
+
+function hitung(){
+
+    let pembeli=document.getElementById("namaPembeli").value;
+    let barang=document.getElementById("namaBarang").value;
+    let harga=Number(document.getElementById("hargaBarang").value);
+    let jumlah=Number(document.getElementById("jumlahBeli").value);
+
+    if(pembeli=="" || barang=="" || harga<=0 || jumlah<=0){
+        alert("Lengkapi semua data!");
+        return;
+    }
+
+    let total=harga*jumlah;
+
+    let diskon=0;
+
+    if(total>=500000){
+        diskon=total*0.2;
+    }else if(total>=200000){
+        diskon=total*0.1;
+    }
+
+    let bayar=total-diskon;
+
+    document.getElementById("hasil").innerHTML=
+    `
+    <h2>Hasil Transaksi</h2>
+
+    <p>Nama Pembeli : ${pembeli}</p>
+    <p>Nama Barang : ${barang}</p>
+    <p>Harga Barang : Rp ${harga.toLocaleString('id-ID')}</p>
+    <p>Jumlah Beli : ${jumlah}</p>
+    <p>Total Harga : Rp ${total.toLocaleString('id-ID')}</p>
+    <p>Diskon : Rp ${diskon.toLocaleString('id-ID')}</p>
+
+    <hr>
+
+    <h3>Total Bayar : Rp ${bayar.toLocaleString('id-ID')}</h3>
+    `;
+}
+
+function resetForm(){
+
+    document.getElementById("namaPembeli").value="";
+    document.getElementById("namaBarang").value="";
+    document.getElementById("hargaBarang").value="";
+    document.getElementById("jumlahBeli").value="";
+    document.getElementById("hasil").innerHTML="";
+
+}
+
+</script>
+
+</body>
+</html>
